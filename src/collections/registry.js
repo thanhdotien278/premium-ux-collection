@@ -1,10 +1,14 @@
 import { smoothMotionCollection } from "./smooth-motion/index.js";
+import { moreSmoothDetailsCollection } from "./more-smooth-details/index.js";
 
 /**
  * Add future collections here. Each collection appears automatically
  * in the collection tabs, tag filters, and replay controls.
  */
-export const collections = [smoothMotionCollection];
+export const collections = [
+  smoothMotionCollection,
+  moreSmoothDetailsCollection,
+];
 
 export function getAllTags(sourceCollections = collections) {
   const tags = new Set();
