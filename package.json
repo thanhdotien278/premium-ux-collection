@@ -1,0 +1,17 @@
+{
+  "name": "premium-ux-collection",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run --reporter=verbose"
+  },
+  "devDependencies": {
+    "happy-dom": "^17.4.4",
+    "vite": "^6.2.0",
+    "vitest": "^3.0.9"
+  }
+}
