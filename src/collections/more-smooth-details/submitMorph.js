@@ -8,11 +8,15 @@ import {
 
 export const submitMorphDesign = {
   id: "submit-morph",
-  kicker: "02 · Submit Button",
-  titleHtml: "Morph, don't <span>swap.</span>",
-  hint: "Click Submit Order to morph one pill into a spinner, then a tick.",
+  kicker: { vi: "02 · Nút gửi đơn", en: "02 · Submit Button" },
+  titleHtml: { vi: "Biến hình, đừng <span>tráo khung.</span>", en: "Morph, don't <span>swap.</span>" },
+  hint: { vi: "Bấm Submit Order để thu gọn 260 → 64 px thành spinner rồi dấu tích.", en: "Click Submit Order to morph one pill into a spinner, then a tick." },
+  explain: {
+    vi: "Giữ nguyên một khung duy nhất thu hẹp từ 260 px xuống 64 px giúp người dùng biết trạng thái đang xử lý thuộc đúng nút vừa bấm.",
+    en: "Morphing one container continuously from 260 px to 64 px preserves spatial continuity so loading and completion stay anchored to your click.",
+  },
   tags: ["Micro-interaction", "Morph"],
-  specPill: "ONE SHAPE · 260 → 64 px",
+  specPill: { vi: "MỘT KHUNG · 260 → 64 px", en: "ONE SHAPE · 260 → 64 px" },
   stageClass: "",
   graphLabel: "Width vs Time 260 to 64px",
   graphSvgInner: `

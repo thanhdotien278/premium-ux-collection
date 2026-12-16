@@ -9,11 +9,15 @@ const CIRCLE_LEN = 2 * Math.PI * 34;
 
 export const successTickDesign = {
   id: "success-tick",
-  kicker: "06 · Success Tick",
-  titleHtml: "Draw the <span>win.</span>",
-  hint: "Click the icon (or Replay) to watch the 2-stage stroke.",
+  kicker: { vi: "06 · Dấu tích thành công", en: "06 · Success Tick" },
+  titleHtml: { vi: "Vẽ nét <span>chiến thắng.</span>", en: "Draw the <span>win.</span>" },
+  hint: { vi: "Bấm vào vòng tròn (hoặc Xem lại) để xem 2 nhịp vẽ nét.", en: "Click the icon (or Replay) to watch the 2-stage stroke." },
+  explain: {
+    vi: "Vẽ vòng tròn trước rồi mới kéo nét tích ở nhịp 2 biến trạng thái xong việc thành một khoảnh khắc hoàn tất rõ ràng trong 470 ms.",
+    en: "Drawing the outer ring first and staging the checkmark second turns a static status icon into a rewarding 470 ms completion beat.",
+  },
   tags: ["SVG", "Micro-interaction"],
-  specPill: "CIRCLE, THEN TICK · 470 ms",
+  specPill: { vi: "VÒNG TRÒN RỒI TÍCH · 470 ms", en: "CIRCLE, THEN TICK · 470 ms" },
   stageClass: "tick-stage",
   graphLabel: "Tick Drawn vs Time 470ms",
   graphSvgInner: `

@@ -7,11 +7,15 @@ import {
 
 export const rollingNumberDesign = {
   id: "rolling-number",
-  kicker: "03 · Rolling Number",
-  titleHtml: "Roll, don't <span>jump.</span>",
-  hint: "Click + $43 to roll the digits into place.",
+  kicker: { vi: "03 · Số cuộn", en: "03 · Rolling Number" },
+  titleHtml: { vi: "Cuộn mượt, đừng <span>nhảy cóc.</span>", en: "Roll, don't <span>jump.</span>" },
+  hint: { vi: "Bấm + $43 để xem từng chữ số cuộn lệch pha.", en: "Click + $43 to roll the digits into place." },
+  explain: {
+    vi: "Cuộn từng chữ số lệch nhau 100 ms giúp mắt theo dõi được sự thay đổi giá trị thay vì giật số đột ngột khiến người dùng bỏ lỡ.",
+    en: "Rolling digits with a 100 ms stagger lets the eye track magnitude changes effortlessly instead of blinking past an abrupt text swap.",
+  },
   tags: ["Micro-interaction", "Stagger"],
-  specPill: "DIGITS ROLL · 100 ms APART",
+  specPill: { vi: "CUỘN SỐ · LỆCH PHA 100 ms", en: "DIGITS ROLL · 100 ms APART" },
   stageClass: "",
   graphLabel: "Digit Position vs Time curve",
   graphSvgInner: `

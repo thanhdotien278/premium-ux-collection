@@ -76,8 +76,8 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  background: #0e192d;
-  border: 1px solid rgba(148, 163, 184, 0.1);
+  background: var(--bg-elevated-2);
+  border: 1px solid var(--border-subtle);
   border-radius: 12px;
   padding: 10px 12px;
 }
@@ -119,8 +119,8 @@
 /* 03: Rolling Number */
 .metric-card {
   width: calc(100% - 36px);
-  background: #0d182b;
-  border: 1px solid rgba(148, 163, 184, 0.15);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
   border-radius: 16px;
   padding: 18px 20px;
   display: flex;
@@ -210,8 +210,8 @@
   left: 0;
   right: 0;
   height: 42px;
-  background: #0e192d;
-  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: var(--bg-elevated-2);
+  border: 1px solid var(--border-subtle);
   border-radius: 11px;
   padding: 0 12px;
   display: flex;
@@ -225,7 +225,7 @@
 .reorder-row.lifted {
   z-index: 15;
   border-color: var(--cyan-bright);
-  background: #11223d;
+  background: var(--bg-elevated-hover);
   box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55), 0 0 18px rgba(34, 167, 242, 0.25);
   cursor: grabbing;
 }
@@ -289,7 +289,7 @@
 .expand-slot {
   border-radius: 14px;
   border: 1px dashed rgba(148, 163, 184, 0.16);
-  background: rgba(255, 255, 255, 0.015);
+  background: rgba(148, 163, 184, 0.04);
 }
 
 .lisbon-card {
@@ -388,7 +388,7 @@
 
 .tick-check {
   fill: none;
-  stroke: #ffffff;
+  stroke: var(--text-primary);
   stroke-width: 4.5;
   stroke-linecap: round;
   stroke-linejoin: round;

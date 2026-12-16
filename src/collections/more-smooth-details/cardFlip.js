@@ -13,11 +13,15 @@ function sampleMidLift(t, feel) {
 
 export const cardFlipDesign = {
   id: "card-flip",
-  kicker: "05 · Card Flip",
-  titleHtml: "Lift while it <span>turns.</span>",
-  hint: "Click the card to flip 180° with an 8% mid-transition lift.",
+  kicker: { vi: "05 · Lật thẻ 3D", en: "05 · Card Flip" },
+  titleHtml: { vi: "Nhô lên khi <span>đang xoay.</span>", en: "Lift while it <span>turns.</span>" },
+  hint: { vi: "Bấm vào thẻ để lật 180° với độ nhô +8% ở điểm giữa.", en: "Click the card to flip 180° with an 8% mid-transition lift." },
+  explain: {
+    vi: "Phóng nhẹ +8% khi thẻ xoay qua góc 90° mô phỏng việc nhấc thẻ khỏi mặt bàn để lật, giúp chuyển động 3D có chiều sâu thay vì phẳng lì.",
+    en: "Scaling up 8% at the 90° midpoint mimics lifting a physical card off a surface to turn it over, adding tangible depth.",
+  },
   tags: ["3D & Depth", "Physics"],
-  specPill: "TURNS 180° · LIFTS 8% HALFWAY",
+  specPill: { vi: "XOAY 180° · NHÔ 8% GIỮA VÒNG", en: "TURNS 180° · LIFTS 8% HALFWAY" },
   stageClass: "flip-stage",
   graphLabel: "Scale Lift vs Flip Progress",
   graphSvgInner: `

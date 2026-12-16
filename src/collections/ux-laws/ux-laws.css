@@ -1,0 +1,234 @@
+/* 06 · Six UX Laws */
+.law-browser {
+  width: calc(100% - 36px);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.law-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.law-spot {
+  padding: 4px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  transition: border-color 180ms ease, background 180ms ease, color 180ms ease;
+}
+
+.law-spot.target {
+  border-color: var(--border-cyan);
+  background: var(--cyan-soft);
+  color: var(--cyan-bright);
+}
+
+.law-spot.scanned {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+.law-browser-body {
+  padding: 16px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* 02 Steering Law */
+.law-menu-wrap {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.law-menu-col {
+  width: 118px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.law-menu-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  border-radius: 7px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: height 200ms ease, background 120ms ease;
+}
+
+.law-menu-row.tall {
+  height: 36px;
+}
+
+.law-menu-row.narrow {
+  height: 21px;
+  font-size: 10px;
+}
+
+.law-menu-row.active {
+  background: var(--cyan-soft);
+  color: var(--cyan-bright);
+}
+
+.law-menu-row.slip {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+/* 03 Pragnanz */
+.law-icon-compare {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.law-icon-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.law-icon-frame {
+  width: 68px;
+  height: 68px;
+  border-radius: 14px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.law-icon-frame.mini {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+}
+
+.law-icon-caption {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+/* 04 Working Memory */
+.law-memory-box {
+  width: calc(100% - 36px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.law-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.law-chip {
+  border: 1px solid var(--border-cyan);
+  background: var(--cyan-soft);
+  color: var(--cyan-bright);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.law-input-preview {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  font-size: 12px;
+  color: var(--text-primary);
+}
+
+/* 05 Active User */
+.law-context-box {
+  width: calc(100% - 36px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+}
+
+.law-tooltip-bubble {
+  align-self: flex-end;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-cyan);
+  border-radius: 10px;
+  padding: 8px 11px;
+  font-size: 11.5px;
+  color: var(--text-primary);
+  box-shadow: var(--shadow-card);
+}
+
+.law-tour-modal {
+  background: var(--bg-elevated);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+/* 06 Default Effect */
+.law-default-card {
+  width: calc(100% - 36px);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.law-check-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.law-stat-bar {
+  height: 8px;
+  border-radius: 99px;
+  background: var(--slate-skeleton);
+  overflow: hidden;
+}
+
+.law-stat-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: var(--cyan-bright);
+  transition: width 260ms ease;
+}

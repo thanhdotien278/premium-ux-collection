@@ -8,8 +8,11 @@ import { successTickDesign } from "./successTick.js";
 
 export const smoothMotionCollection = {
   id: "smooth-motion",
-  title: "01 · Smooth Motion",
-  description: "6 interactive physics, gesture & timing details — inspired by @motion_ui_interface.",
+  title: { vi: "01 · Chuyển động mượt", en: "01 · Smooth Motion" },
+  description: {
+    vi: "6 chi tiết vật lý, cử chỉ và nhịp độ giúp giao diện có cảm giác phản hồi tức thì.",
+    en: "6 interactive physics, gesture & timing details — inspired by @motion_ui_interface.",
+  },
   designs: [
     buttonPressDesign,
     pullToRefreshDesign,

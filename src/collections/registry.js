@@ -1,14 +1,27 @@
 import { smoothMotionCollection } from "./smooth-motion/index.js";
 import { moreSmoothDetailsCollection } from "./more-smooth-details/index.js";
+import { oneFeelsRightCollection } from "./one-feels-right/index.js";
+import { commandPaletteCollection } from "./command-palette/index.js";
+import { bankingUxCollection } from "./banking-ux/index.js";
+import { uxLawsCollection } from "./ux-laws/index.js";
 
 /**
- * Add future collections here. Each collection appears automatically
- * in the collection tabs, tag filters, and replay controls.
+ * Central collection manifest — 36 interactive UX & Motion principles across 6 series.
  */
 export const collections = [
   smoothMotionCollection,
   moreSmoothDetailsCollection,
+  oneFeelsRightCollection,
+  commandPaletteCollection,
+  bankingUxCollection,
+  uxLawsCollection,
 ];
+
+function flattenText(val) {
+  if (!val) return "";
+  if (typeof val === "string") return val;
+  return `${val.vi || ""} ${val.en || ""}`;
+}
 
 export function getAllTags(sourceCollections = collections) {
   const tags = new Set();
@@ -38,10 +51,11 @@ export function filterCollections(
         if (!query) return true;
 
         const searchable = [
-          design.kicker,
-          design.titleHtml.replace(/<[^>]+>/g, ""),
-          design.hint,
-          design.specPill,
+          flattenText(design.kicker),
+          flattenText(design.titleHtml).replace(/<[^>]+>/g, ""),
+          flattenText(design.hint),
+          flattenText(design.explain),
+          flattenText(design.specPill),
           ...(design.tags || []),
         ]
           .join(" ")

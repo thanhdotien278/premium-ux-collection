@@ -23,3 +23,41 @@ export function showCursor(el, xPct, yPct, visible = true) {
   el.style.top = `${yPct}%`;
   el.classList.toggle("visible", visible);
 }
+
+/**
+ * Samples a normalized curve function f(t, feel) -> [0..1] onto SVG coordinates.
+ */
+export function drawSampledCurve(
+  curveEl,
+  feel,
+  sampleFn,
+  { steps = 50, x0 = 28, xSpan = 258, yBase = 84, ySpan = 68 } = {},
+) {
+  setCurveModeClass(curveEl, feel);
+  const pts = [];
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    const v = sampleFn(t, feel);
+    pts.push([x0 + t * xSpan, yBase - v * ySpan]);
+  }
+  curveEl.setAttribute("d", buildPath(pts));
+}
+
+/**
+ * Runs a rAF loop for `durMs`, invoking `onTick(t)` with t in [0..1],
+ * stopping cleanly if `isCancelled()` returns true.
+ */
+export async function runTimedProgress(durMs, onTick, isCancelled) {
+  if (durMs <= 0) {
+    onTick(1);
+    return true;
+  }
+  const start = performance.now();
+  while (true) {
+    if (isCancelled?.()) return false;
+    const t = Math.min(1, (performance.now() - start) / durMs);
+    onTick(t);
+    if (t >= 1) return true;
+    await new Promise((r) => requestAnimationFrame(r));
+  }
+}

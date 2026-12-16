@@ -19,11 +19,15 @@ function sampleArcHeight(t, feel) {
 
 export const addToCartDesign = {
   id: "add-to-cart",
-  kicker: "01 · Add to Cart",
-  titleHtml: "Arc in, then <span>bump.</span>",
-  hint: "Click Add to Cart to launch the item along a parabolic arc.",
+  kicker: { vi: "01 · Thêm vào giỏ", en: "01 · Add to Cart" },
+  titleHtml: { vi: "Bay vòng cung, rồi <span>nảy số.</span>", en: "Arc in, then <span>bump.</span>" },
+  hint: { vi: "Bấm + Add to cart để xem vật phẩm bay theo đường cong.", en: "Click Add to Cart to launch the item along a parabolic arc." },
+  explain: {
+    vi: "Đường bay parabol dẫn ánh mắt từ nút bấm tới biểu tượng giỏ hàng, và cú nảy badge xác nhận giỏ đã nhận hàng mà không cần popup.",
+    en: "A parabolic arc guides the eye from button to cart, and the reactive badge bump confirms delivery without needing an intrusive toast.",
+  },
   tags: ["Micro-interaction", "Physics"],
-  specPill: "FLIES AN ARC · BADGE BUMPS 500 ms",
+  specPill: { vi: "QUỸ ĐẠO CONG · NẢY BADGE 500 ms", en: "FLIES AN ARC · BADGE BUMPS 500 ms" },
   stageClass: "cart-stage",
   graphLabel: "Arc Height vs Time 500ms",
   graphSvgInner: `

@@ -1,0 +1,267 @@
+/* 03 · One Feels Right */
+.ofr-toggle-btn {
+  width: 76px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--slate-skeleton);
+  padding: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.ofr-toggle-btn.on {
+  background: var(--cyan);
+  border-color: var(--cyan-bright);
+  box-shadow: 0 0 18px var(--cyan-glow);
+}
+
+.ofr-toggle-thumb {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  will-change: transform;
+}
+
+/* 02 Like Button */
+.ofr-like-btn {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.ofr-like-halo {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid var(--danger);
+  opacity: 0;
+  transform: scale(0.7);
+  pointer-events: none;
+}
+
+.ofr-like-heart {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 2;
+  will-change: transform;
+}
+
+.ofr-like-btn.liked .ofr-like-heart {
+  fill: var(--danger);
+  stroke: var(--danger);
+}
+
+/* 03 Spatial Menu */
+.ofr-menu-stage {
+  justify-content: flex-end;
+  align-items: flex-end;
+  padding: 18px 24px;
+}
+
+.ofr-menu-anchor {
+  position: relative;
+}
+
+.ofr-fab {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(180deg, #38bdf8 0%, #22a7f2 100%);
+  color: #03111f;
+  font-size: 22px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px var(--cyan-glow);
+}
+
+.ofr-menu-pop {
+  position: absolute;
+  right: 0;
+  bottom: 54px;
+  width: 146px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-cyan);
+  border-radius: 12px;
+  padding: 6px;
+  box-shadow: var(--shadow-card);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.ofr-menu-pop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ofr-menu-item {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  padding: 6px 10px;
+  border-radius: 7px;
+}
+
+.ofr-menu-item.danger {
+  color: var(--danger);
+}
+
+/* 04 Wrong Password */
+.ofr-auth-card {
+  width: calc(100% - 44px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ofr-pass-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  border: 1.5px solid var(--border-subtle);
+  font-size: 14px;
+  letter-spacing: 0.16em;
+  color: var(--text-primary);
+  will-change: transform;
+}
+
+.ofr-pass-box.error {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.ofr-auth-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ofr-err-msg {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  opacity: 0;
+}
+
+.ofr-err-msg.visible {
+  opacity: 1;
+}
+
+.ofr-err-msg.accent-err {
+  color: var(--danger);
+}
+
+.ofr-login-btn {
+  border: 1px solid var(--border-cyan);
+  background: var(--cyan-soft);
+  color: var(--cyan-bright);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* 05 Tab Bar */
+.ofr-tabbar {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: calc(100% - 36px);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 5px;
+}
+
+.ofr-tab-pill {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  width: calc((100% - 10px) / 4);
+  height: calc(100% - 10px);
+  border-radius: 10px;
+  background: var(--cyan-soft);
+  border: 1px solid var(--border-cyan);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.ofr-tab-btn {
+  position: relative;
+  z-index: 2;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 10px 4px;
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+
+.ofr-tab-btn.active {
+  color: var(--cyan-bright);
+}
+
+/* 06 Delete Row */
+.ofr-msg-list {
+  width: calc(100% - 36px);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ofr-msg-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-elevated-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 8px 12px;
+  overflow: hidden;
+  max-height: 44px;
+  will-change: transform, opacity, max-height, padding, margin;
+}
+
+.ofr-msg-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.ofr-msg-sub {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.ofr-del-btn {
+  border: 1px solid var(--border-subtle);
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 7px;
+  cursor: pointer;
+}

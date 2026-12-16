@@ -12,11 +12,15 @@ function sampleBellAngle(t, feel) {
 
 export const notificationBellDesign = {
   id: "notification-bell",
-  kicker: "06 · Notification Bell",
-  titleHtml: "Swing, then <span>settle.</span>",
-  hint: "Click the bell (or Replay) to watch damped ±24° oscillation.",
+  kicker: { vi: "06 · Chuông thông báo", en: "06 · Notification Bell" },
+  titleHtml: { vi: "Lắc mạnh, rồi <span>tắt dần.</span>", en: "Swing, then <span>settle.</span>" },
+  hint: { vi: "Bấm vào quả chuông (hoặc Xem lại) để xem dao động tắt dần ±24°.", en: "Click the bell (or Replay) to watch damped ±24° oscillation." },
+  explain: {
+    vi: "Dao động tắt dần từ ±24° về 0° trong 760 ms (kèm quả lắc trễ pha) thu hút sự chú ý ngay lập tức mà không gây rối mắt kéo dài.",
+    en: "Damped harmonic oscillation from ±24° to rest in 760 ms catches peripheral attention quickly and settles cleanly like a real bell.",
+  },
   tags: ["SVG", "Physics"],
-  specPill: "SWINGS ±24° · SETTLES IN 760 ms",
+  specPill: { vi: "LẮC ±24° · ỔN ĐỊNH 760 ms", en: "SWINGS ±24° · SETTLES IN 760 ms" },
   stageClass: "bell-stage",
   graphLabel: "Bell Angle vs Time 760ms",
   graphSvgInner: `

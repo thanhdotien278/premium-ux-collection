@@ -1,0 +1,133 @@
+/* 04 · Command Palette ⌘K */
+.cmd-shell {
+  width: calc(100% - 32px);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+}
+
+.cmd-shell.lifted {
+  border-radius: 16px;
+  border-top-color: var(--border-cyan);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.45), 0 0 0 1px var(--border-cyan);
+}
+
+.cmd-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  height: 40px;
+  transition: height 220ms ease;
+}
+
+.cmd-input-row.loud {
+  height: 54px;
+}
+
+.cmd-search-icon {
+  color: var(--cyan-bright);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.cmd-query-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: font-size 220ms ease;
+}
+
+.cmd-input-row.loud .cmd-query-text {
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.cmd-live-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 700;
+  outline: none;
+}
+
+.cmd-rows {
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cmd-group-label {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--cyan-bright);
+  padding: 3px 8px 1px;
+  text-transform: uppercase;
+}
+
+.cmd-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 8px;
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+
+.cmd-row.selected {
+  background: var(--cyan-soft);
+  box-shadow: inset 2px 0 0 var(--cyan-bright);
+}
+
+.cmd-row-meta {
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.cmd-hl {
+  color: var(--cyan-bright);
+  font-weight: 800;
+  background: var(--cyan-soft);
+  border-radius: 3px;
+  padding: 0 1px;
+}
+
+.cmd-kbd {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--border-cyan);
+  background: var(--bg-card-inner);
+  color: var(--cyan-bright);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.cmd-stage-btn {
+  border: 1px solid var(--border-cyan);
+  background: var(--cyan-soft);
+  color: var(--cyan-bright);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.cmd-motion-stage {
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+}

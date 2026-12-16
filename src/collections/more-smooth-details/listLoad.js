@@ -15,11 +15,15 @@ const ITEMS = [
 
 export const listLoadDesign = {
   id: "list-load",
-  kicker: "03 · List Load",
-  titleHtml: "Stagger the <span>arrival.</span>",
-  hint: "Click the list (or Replay) to stagger rows 70 ms apart.",
+  kicker: { vi: "03 · Tải danh sách", en: "03 · List Load" },
+  titleHtml: { vi: "Vào nhịp <span>lệch pha.</span>", en: "Stagger the <span>arrival.</span>" },
+  hint: { vi: "Bấm vào danh sách (hoặc Xem lại) để xem 4 hàng vào cách nhau 70 ms.", en: "Click the list (or Replay) to stagger rows 70 ms apart." },
+  explain: {
+    vi: "Độ trễ 70 ms mỗi dòng tạo nhịp đọc tự nhiên từ trên xuống dưới, tránh cảm giác màn hình bị giật cục khi cả khối đập vào mắt cùng lúc.",
+    en: "A crisp 70 ms stagger creates a directional scan path from top to bottom without slowing down perceived load speed.",
+  },
   tags: ["Stagger", "Layout"],
-  specPill: "4 ROWS · 70 ms STAGGER",
+  specPill: { vi: "4 DÒNG · LỆCH PHA 70 ms", en: "4 ROWS · 70 ms STAGGER" },
   stageClass: "list-load-stage",
   graphLabel: "Row Progress vs Time 70ms stagger",
   graphSvgInner: `

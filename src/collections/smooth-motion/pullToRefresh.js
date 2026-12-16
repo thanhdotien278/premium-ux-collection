@@ -15,11 +15,15 @@ function pullRatio(x, feel) {
 
 export const pullToRefreshDesign = {
   id: "pull-to-refresh",
-  kicker: "02 · Pull to Refresh",
-  titleHtml: "Resist the <span>pull.</span>",
-  hint: "Drag the list downward to feel rubber-band resistance.",
+  kicker: { vi: "02 · Kéo để làm mới", en: "02 · Pull to Refresh" },
+  titleHtml: { vi: "Có lực <span>cản dây thun.</span>", en: "Resist the <span>pull.</span>" },
+  hint: { vi: "Kéo danh sách xuống dưới để cảm nhận lực cản phi tuyến.", en: "Drag the list downward to feel rubber-band resistance." },
+  explain: {
+    vi: "Kéo 1:1 khiến danh sách trượt lỏng lẻo; hàm cản phi tuyến (ngón tay 100% → list 35%) tạo cảm giác giới hạn vật lý tự nhiên.",
+    en: "Linear 1:1 pulling feels loose and broken; progressive rubber-band damping (100% finger → 35% list) signals you've hit the scroll boundary.",
+  },
   tags: ["Gesture", "Physics"],
-  specPill: "FINGER 100% → LIST 35%",
+  specPill: { vi: "TAY 100% → LIST 35%", en: "FINGER 100% → LIST 35%" },
   stageClass: "ptr-stage",
   graphLabel: "List vs Finger curve",
   graphSvgInner: `

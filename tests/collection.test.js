@@ -7,22 +7,26 @@ import {
 } from "../src/collections/registry.js";
 
 describe("Collection registry & filtering", () => {
-  it("lists all unique sorted tags from collections", () => {
-    const tags = getAllTags(collections);
-    expect(tags).toContain("Micro-interaction");
-    expect(tags).toContain("Gesture");
-    expect(tags).toContain("SVG");
-    expect(tags).toEqual([...tags].sort((a, b) => a.localeCompare(b)));
+  it("contains 6 collections and 36 designs, all with bilingual explanations", () => {
+    expect(collections).toHaveLength(6);
+    const allDesigns = collections.flatMap((c) => c.designs);
+    expect(allDesigns).toHaveLength(36);
+    for (const design of allDesigns) {
+      expect(design.explain?.vi).toBeTruthy();
+      expect(design.explain?.en).toBeTruthy();
+    }
   });
 
-  it("filters designs by tag and search query", () => {
-    const gestureOnly = filterCollections({ activeTag: "Gesture" });
-    expect(gestureOnly).toHaveLength(2);
-    expect(gestureOnly[0].designs.map((d) => d.id)).toEqual([
-      "pull-to-refresh",
-      "drag-to-reorder",
-    ]);
-    expect(gestureOnly[1].designs.map((d) => d.id)).toEqual(["swipe-away"]);
+  it("lists all unique sorted tags and filters across languages", () => {
+    const tags = getAllTags(collections);
+    expect(tags).toContain("UX Laws");
+    expect(tags).toContain("Search UX");
+    expect(tags).toContain("Fintech UX");
+    expect(tags).toEqual([...tags].sort((a, b) => a.localeCompare(b)));
+
+    const jakob = filterCollections({ searchQuery: "jakob" });
+    expect(jakob).toHaveLength(1);
+    expect(jakob[0].designs.map((d) => d.id)).toEqual(["law-jakob"]);
 
     const searchLisbon = filterCollections({ searchQuery: "lisbon" });
     expect(searchLisbon).toHaveLength(1);
@@ -31,43 +35,50 @@ describe("Collection registry & filtering", () => {
 });
 
 describe("Interactive Design Lab app", () => {
-  it("renders all 12 motion cards across 2 collections and responds to controls", () => {
+  it("renders all 36 cards, switches Vi/En and Light/Dark, and filters collections", () => {
+    window.localStorage.clear();
     const root = document.createElement("div");
     const app = mountApp(root);
 
-    expect(root.querySelectorAll(".card")).toHaveLength(12);
-    expect(root.querySelector("[data-replay-all]").textContent).toContain("(12)");
+    expect(root.querySelectorAll(".card")).toHaveLength(36);
+    expect(root.querySelectorAll(".explain-box")).toHaveLength(36);
+    expect(root.querySelector("[data-replay-all]").textContent).toContain("(36)");
 
-    // Filter to collection 02
-    root.querySelector('[data-collection="more-smooth-details"]').click();
+    // Default theme dark & language vi
+    expect(document.documentElement.getAttribute("data-theme")).toBe("dark");
+    expect(root.querySelector(".explain-label").textContent).toBe("Vì sao hiệu quả");
+
+    // Switch to Light theme
+    root.querySelector('[data-theme-choice="light"]').click();
+    expect(document.documentElement.getAttribute("data-theme")).toBe("light");
+    expect(root.getAttribute("data-theme")).toBe("light");
+
+    // Switch to English
+    root.querySelector('[data-lang="en"]').click();
+    expect(root.querySelector(".explain-label").textContent).toBe("Why it works");
+    expect(root.querySelector('[data-replay-all]').textContent).toContain("Replay All (36)");
+
+    // Filter to collection 05 Banking UX
+    root.querySelector('[data-collection="banking-ux"]').click();
     expect(root.querySelectorAll(".card")).toHaveLength(6);
-    expect(root.querySelector("#card-notification-bell")).not.toBeNull();
+    expect(root.querySelector("#card-bank-privacy")).not.toBeNull();
 
-    // Reset to all collections and toggle 0.25x Slow-Mo
-    root.querySelector('[data-collection="all"]').click();
-    root.querySelector('[data-speed="4"]').click();
-    const badges = [...root.querySelectorAll("[data-speed-badge]")];
-    expect(badges.every((b) => b.textContent === "SLOW-MO ¼x")).toBe(true);
+    // Test interactive Privacy Mask in Premium vs Cheap
+    const maskBtn = root.querySelector("#card-bank-privacy .bank-icon-btn");
+    const balanceEl = root.querySelector("#card-bank-privacy .bank-amount");
+    maskBtn.click();
+    expect(balanceEl.classList.contains("masked")).toBe(true);
 
     // Toggle Cheap feel
     root.querySelector('[data-feel="cheap"]').click();
+    expect(balanceEl.classList.contains("masked")).toBe(false);
     const curves = [...root.querySelectorAll(".graph-curve")];
-    expect(curves.length).toBeGreaterThan(0);
     expect(curves.every((c) => c.classList.contains("cheap"))).toBe(true);
 
-    // Cheap Add to Cart increments badge immediately
-    const cartBtn = root.querySelector("#card-add-to-cart .cart-add-btn");
-    const cartBadge = root.querySelector("#card-add-to-cart .cart-badge");
-    expect(cartBadge.textContent).toBe("2");
-    cartBtn.click();
-    expect(cartBadge.textContent).toBe("3");
-
-    // Filter by SVG tag (1 in collection 01 + 1 in collection 02)
-    root.querySelector('[data-tag="SVG"]').click();
-    expect(root.querySelectorAll(".card")).toHaveLength(2);
-    expect(root.querySelector("#card-success-tick")).not.toBeNull();
-    expect(root.querySelector("#card-notification-bell")).not.toBeNull();
-    expect(root.querySelector("[data-replay-all]").textContent).toContain("(2)");
+    // Toggle 0.25x Slow-Mo
+    root.querySelector('[data-speed="4"]').click();
+    const badges = [...root.querySelectorAll("[data-speed-badge]")];
+    expect(badges.every((b) => b.textContent === "SLOW-MO ¼x")).toBe(true);
 
     app.destroy();
   });

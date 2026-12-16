@@ -15,11 +15,15 @@ function sampleCardX(t, feel) {
 
 export const swipeAwayDesign = {
   id: "swipe-away",
-  kicker: "04 · Swipe Away",
-  titleHtml: "Follow, then <span>fling.</span>",
-  hint: "Drag the card horizontally past 55 px (or tap Replay).",
+  kicker: { vi: "04 · Vuốt để bỏ", en: "04 · Swipe Away" },
+  titleHtml: { vi: "Theo ngón tay, rồi <span>hất đi.</span>", en: "Follow, then <span>fling.</span>" },
+  hint: { vi: "Kéo thẻ sang ngang quá 55 px (hoặc Xem lại) để hất bỏ.", en: "Drag the card horizontally past 55 px (or tap Replay)." },
+  explain: {
+    vi: "Thẻ bám sát tay kèm góc nghiêng nhẹ 12° tạo cảm giác có trọng lượng thật, giúp phân biệt rõ hành động kéo bỏ với cuộn dọc.",
+    en: "Coupling horizontal drag with a subtle 12° rotational tilt gives the card physical weight and confirms dismiss intent before release.",
+  },
   tags: ["Gesture", "Physics"],
-  specPill: "TILTS 12° · FLICKS OFF",
+  specPill: { vi: "NGHIÊNG 12° · HẤT VĂNG", en: "TILTS 12° · FLICKS OFF" },
   stageClass: "swipe-stage",
   graphLabel: "Card X vs Time 767ms",
   graphSvgInner: `

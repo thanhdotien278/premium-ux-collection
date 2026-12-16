@@ -4,6 +4,7 @@ import {
   getAllTags,
 } from "./collections/registry.js";
 import { createCardShell } from "./core/cardShell.js";
+import { getTagLabel, getUiText, pickText } from "./core/i18n.js";
 import { createLabState } from "./core/labState.js";
 import { sleep } from "./core/motionMath.js";
 
@@ -15,90 +16,10 @@ export function mountApp(rootEl, sourceCollections = defaultCollections) {
   const allTags = getAllTags(sourceCollections);
   const lab = createLabState();
 
-  rootEl.innerHTML = `
-    <div class="container">
-      <header class="hero">
-        <div class="eyebrow" data-eyebrow>${totalDesigns} Details · Interactive Design Lab</div>
-        <h1>Why premium apps <span class="accent">feel smooth.</span></h1>
-        <p>
-          Premium apps aren't faster — they move better. Interact directly with each component below,
-          compare <strong>Premium</strong> vs <strong>Cheap</strong> motion, and slow time down to <strong>0.25x</strong>
-          to watch the physics curves trace in real time.
-        </p>
-      </header>
-
-      <div class="collection-bar" aria-label="Filter collections and tags">
-        <div class="collection-row">
-          <div class="collection-tabs" data-collection-tabs>
-            <button class="collection-tab active" type="button" data-collection="all">
-              All Collections <span class="tab-count">${totalDesigns}</span>
-            </button>
-            ${sourceCollections
-              .map(
-                (col) => `
-              <button class="collection-tab" type="button" data-collection="${col.id}">
-                ${col.title} <span class="tab-count">${col.designs.length}</span>
-              </button>
-            `,
-              )
-              .join("")}
-          </div>
-          <div class="search-box">
-            <input
-              class="search-input"
-              type="search"
-              placeholder="Search patterns or tags..."
-              aria-label="Search designs"
-              data-search-input
-            />
-          </div>
-        </div>
-        <div class="tag-pills" data-tag-pills>
-          <button class="tag-pill active" type="button" data-tag="all">All</button>
-          ${allTags
-            .map(
-              (tag) =>
-                `<button class="tag-pill" type="button" data-tag="${tag}">${tag}</button>`,
-            )
-            .join("")}
-        </div>
-      </div>
-
-      <div class="toolbar" role="toolbar" aria-label="Motion playback controls">
-        <div class="control-group">
-          <span class="control-label">Speed</span>
-          <div class="segmented" data-speed-toggle>
-            <button class="seg-btn active" type="button" data-speed="1">1x Real-time</button>
-            <button class="seg-btn" type="button" data-speed="4">0.25x Slow-Mo</button>
-          </div>
-        </div>
-
-        <div class="control-group">
-          <span class="control-label">Feel</span>
-          <div class="segmented" data-feel-toggle>
-            <button class="seg-btn active" type="button" data-feel="premium">Premium</button>
-            <button class="seg-btn" type="button" data-feel="cheap">Cheap</button>
-          </div>
-        </div>
-
-        <button class="btn-action" type="button" data-replay-all>▶ Replay All (${totalDesigns})</button>
-      </div>
-
-      <main class="collections-stack" data-collections-stack></main>
-
-      <p class="footer-note">
-        Inspired by <strong>@motion_ui_interface</strong> · Built as an extensible interactive design &amp; physics collection.
-      </p>
-    </div>
-  `;
-
-  const collectionTabsEl = rootEl.querySelector("[data-collection-tabs]");
-  const searchInputEl = rootEl.querySelector("[data-search-input]");
-  const tagPillsEl = rootEl.querySelector("[data-tag-pills]");
-  const speedToggleEl = rootEl.querySelector("[data-speed-toggle]");
-  const feelToggleEl = rootEl.querySelector("[data-feel-toggle]");
-  const replayAllBtn = rootEl.querySelector("[data-replay-all]");
-  const stackEl = rootEl.querySelector("[data-collections-stack]");
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    rootEl.setAttribute("data-theme", theme);
+  }
 
   let mountedCards = [];
   let replayAllToken = 0;
@@ -108,30 +29,126 @@ export function mountApp(rootEl, sourceCollections = defaultCollections) {
     mountedCards = [];
   }
 
+  function renderScaffold() {
+    const { lang, theme, slowFactor, feel, activeCollection, activeTag, searchQuery } =
+      lab.value;
+    const ui = getUiText(lang);
+
+    rootEl.innerHTML = `
+      <div class="container">
+        <header class="hero">
+          <div class="eyebrow" data-eyebrow>${totalDesigns} ${ui.eyebrowSuffix}</div>
+          <h1>${ui.heroTitle}</h1>
+          <p>${ui.heroSubtitle}</p>
+        </header>
+
+        <div class="collection-bar" aria-label="Filter collections and tags">
+          <div class="collection-row">
+            <div class="collection-tabs" data-collection-tabs>
+              <button class="collection-tab ${activeCollection === "all" ? "active" : ""}" type="button" data-collection="all">
+                ${ui.allCollections} <span class="tab-count">${totalDesigns}</span>
+              </button>
+              ${sourceCollections
+                .map(
+                  (col) => `
+                <button class="collection-tab ${activeCollection === col.id ? "active" : ""}" type="button" data-collection="${col.id}">
+                  ${pickText(col.title, lang)} <span class="tab-count">${col.designs.length}</span>
+                </button>
+              `,
+                )
+                .join("")}
+            </div>
+            <div class="search-box">
+              <input
+                class="search-input"
+                type="search"
+                value="${searchQuery.replace(/"/g, "&quot;")}"
+                placeholder="${ui.searchPlaceholder}"
+                aria-label="Search designs"
+                data-search-input
+              />
+            </div>
+          </div>
+          <div class="tag-pills" data-tag-pills>
+            <button class="tag-pill ${activeTag === "all" ? "active" : ""}" type="button" data-tag="all">${ui.allTags}</button>
+            ${allTags
+              .map(
+                (tag) =>
+                  `<button class="tag-pill ${activeTag === tag ? "active" : ""}" type="button" data-tag="${tag}">${getTagLabel(tag, lang)}</button>`,
+              )
+              .join("")}
+          </div>
+        </div>
+
+        <div class="toolbar" role="toolbar" aria-label="Motion playback controls">
+          <div class="control-group">
+            <span class="control-label">${ui.speedLabel}</span>
+            <div class="segmented" data-speed-toggle>
+              <button class="seg-btn ${slowFactor === 1 ? "active" : ""}" type="button" data-speed="1">${ui.speed1x}</button>
+              <button class="seg-btn ${slowFactor === 4 ? "active" : ""}" type="button" data-speed="4">${ui.speedSlow}</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">${ui.feelLabel}</span>
+            <div class="segmented" data-feel-toggle>
+              <button class="seg-btn ${feel === "premium" ? "active" : ""}" type="button" data-feel="premium">${ui.feelPremium}</button>
+              <button class="seg-btn ${feel === "cheap" ? "active-cheap" : ""}" type="button" data-feel="cheap">${ui.feelCheap}</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">${ui.langLabel}</span>
+            <div class="segmented" data-lang-toggle>
+              <button class="seg-btn ${lang === "vi" ? "active" : ""}" type="button" data-lang="vi">VI</button>
+              <button class="seg-btn ${lang === "en" ? "active" : ""}" type="button" data-lang="en">EN</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">${ui.themeLabel}</span>
+            <div class="segmented" data-theme-toggle>
+              <button class="seg-btn ${theme === "dark" ? "active" : ""}" type="button" data-theme-choice="dark">☾ ${ui.themeDark}</button>
+              <button class="seg-btn ${theme === "light" ? "active" : ""}" type="button" data-theme-choice="light">☀ ${ui.themeLight}</button>
+            </div>
+          </div>
+
+          <button class="btn-action" type="button" data-replay-all>${ui.replayAll} (${totalDesigns})</button>
+        </div>
+
+        <main class="collections-stack" data-collections-stack></main>
+
+        <p class="footer-note">${ui.footerNote}</p>
+      </div>
+    `;
+  }
+
   function syncSpeedBadges() {
+    const ui = getUiText(lab.value.lang);
     const isSlow = lab.value.slowFactor === 4;
     mountedCards.forEach(({ speedBadge }) => {
-      speedBadge.textContent = isSlow ? "SLOW-MO ¼x" : "1x";
+      speedBadge.textContent = isSlow ? ui.slowBadge : "1x";
       speedBadge.classList.toggle("slow", isSlow);
     });
   }
 
   function renderCollections() {
     destroyMountedCards();
+    const { lang, slowFactor } = lab.value;
+    const ui = getUiText(lang);
+    const replayAllBtn = rootEl.querySelector("[data-replay-all]");
+    const stackEl = rootEl.querySelector("[data-collections-stack]");
+
     const visibleCollections = filterCollections(lab.value, sourceCollections);
     const visibleCount = visibleCollections.reduce(
       (sum, col) => sum + col.designs.length,
       0,
     );
-    replayAllBtn.textContent = `▶ Replay All (${visibleCount})`;
+    replayAllBtn.textContent = `${ui.replayAll} (${visibleCount})`;
 
     stackEl.innerHTML = "";
     if (!visibleCollections.length) {
-      stackEl.innerHTML = `
-        <div class="empty-state">
-          No designs match your current filter. Try clearing the search or selecting another tag.
-        </div>
-      `;
+      stackEl.innerHTML = `<div class="empty-state">${ui.emptyState}</div>`;
       return;
     }
 
@@ -141,8 +158,8 @@ export function mountApp(rootEl, sourceCollections = defaultCollections) {
       sectionWrap.dataset.collectionId = col.id;
       sectionWrap.innerHTML = `
         <div class="collection-section-header">
-          <h2 class="collection-section-title">${col.title}</h2>
-          <p class="collection-section-desc">${col.description}</p>
+          <h2 class="collection-section-title">${pickText(col.title, lang)}</h2>
+          <p class="collection-section-desc">${pickText(col.description, lang)}</p>
         </div>
         <div class="grid"></div>
       `;
@@ -152,7 +169,8 @@ export function mountApp(rootEl, sourceCollections = defaultCollections) {
         const shell = createCardShell(design, {
           stepIndex: idx,
           totalSteps: col.designs.length,
-          slowFactor: lab.value.slowFactor,
+          slowFactor,
+          lang,
         });
         gridEl.appendChild(shell.cardEl);
 
@@ -181,76 +199,101 @@ export function mountApp(rootEl, sourceCollections = defaultCollections) {
     }
   }
 
-  const onCollectionClick = (e) => {
-    const btn = e.target.closest("[data-collection]");
-    if (!btn) return;
-    lab.setCollection(btn.dataset.collection);
-    collectionTabsEl
-      .querySelectorAll(".collection-tab")
-      .forEach((b) => b.classList.toggle("active", b === btn));
-  };
+  const onRootClick = async (e) => {
+    const colBtn = e.target.closest("[data-collection]");
+    if (colBtn) {
+      lab.setCollection(colBtn.dataset.collection);
+      rootEl
+        .querySelectorAll("[data-collection]")
+        .forEach((b) => b.classList.toggle("active", b === colBtn));
+      return;
+    }
 
-  const onTagClick = (e) => {
-    const btn = e.target.closest("[data-tag]");
-    if (!btn) return;
-    lab.setTag(btn.dataset.tag);
-    tagPillsEl
-      .querySelectorAll(".tag-pill")
-      .forEach((b) => b.classList.toggle("active", b === btn));
-  };
+    const tagBtn = e.target.closest("[data-tag]");
+    if (tagBtn) {
+      lab.setTag(tagBtn.dataset.tag);
+      rootEl
+        .querySelectorAll("[data-tag]")
+        .forEach((b) => b.classList.toggle("active", b === tagBtn));
+      return;
+    }
 
-  const onSearchInput = (e) => {
-    lab.setSearchQuery(e.target.value);
-  };
+    const speedBtn = e.target.closest("[data-speed]");
+    if (speedBtn) {
+      lab.setSlowFactor(Number(speedBtn.dataset.speed));
+      rootEl
+        .querySelectorAll("[data-speed]")
+        .forEach((b) => b.classList.toggle("active", b === speedBtn));
+      return;
+    }
 
-  const onSpeedClick = (e) => {
-    const btn = e.target.closest("[data-speed]");
-    if (!btn) return;
-    lab.setSlowFactor(Number(btn.dataset.speed));
-    speedToggleEl
-      .querySelectorAll(".seg-btn")
-      .forEach((b) => b.classList.toggle("active", b === btn));
-  };
+    const feelBtn = e.target.closest("[data-feel]");
+    if (feelBtn) {
+      const feel = feelBtn.dataset.feel;
+      lab.setFeel(feel);
+      rootEl.querySelectorAll("[data-feel]").forEach((b) => {
+        b.classList.remove("active", "active-cheap");
+        if (b === feelBtn) {
+          b.classList.add(feel === "cheap" ? "active-cheap" : "active");
+        }
+      });
+      return;
+    }
 
-  const onFeelClick = (e) => {
-    const btn = e.target.closest("[data-feel]");
-    if (!btn) return;
-    const feel = btn.dataset.feel;
-    lab.setFeel(feel);
-    feelToggleEl.querySelectorAll(".seg-btn").forEach((b) => {
-      b.classList.remove("active", "active-cheap");
-      if (b === btn) {
-        b.classList.add(feel === "cheap" ? "active-cheap" : "active");
+    const langBtn = e.target.closest("[data-lang]");
+    if (langBtn) {
+      lab.setLang(langBtn.dataset.lang);
+      return;
+    }
+
+    const themeBtn = e.target.closest("[data-theme-choice]");
+    if (themeBtn) {
+      const nextTheme = themeBtn.dataset.themeChoice;
+      lab.setTheme(nextTheme);
+      rootEl
+        .querySelectorAll("[data-theme-choice]")
+        .forEach((b) => b.classList.toggle("active", b === themeBtn));
+      return;
+    }
+
+    const replayAllBtn = e.target.closest("[data-replay-all]");
+    if (replayAllBtn) {
+      const token = ++replayAllToken;
+      for (const card of [...mountedCards]) {
+        if (token !== replayAllToken) return;
+        card.replay();
+        await sleep(380 * lab.value.slowFactor);
       }
-    });
-  };
-
-  const onReplayAll = async () => {
-    const token = ++replayAllToken;
-    for (const card of [...mountedCards]) {
-      if (token !== replayAllToken) return;
-      card.replay();
-      await sleep(380 * lab.value.slowFactor);
     }
   };
 
-  collectionTabsEl.addEventListener("click", onCollectionClick);
-  tagPillsEl.addEventListener("click", onTagClick);
-  searchInputEl.addEventListener("input", onSearchInput);
-  speedToggleEl.addEventListener("click", onSpeedClick);
-  feelToggleEl.addEventListener("click", onFeelClick);
-  replayAllBtn.addEventListener("click", onReplayAll);
+  const onRootInput = (e) => {
+    if (e.target.matches("[data-search-input]")) {
+      lab.setSearchQuery(e.target.value);
+    }
+  };
+
+  rootEl.addEventListener("click", onRootClick);
+  rootEl.addEventListener("input", onRootInput);
 
   const unsubscribe = lab.subscribe((_, key) => {
     if (key === "slowFactor") {
       syncSpeedBadges();
     } else if (key === "feel") {
       mountedCards.forEach((c) => c.refreshCurve?.());
+    } else if (key === "theme") {
+      applyTheme(lab.value.theme);
+    } else if (key === "lang") {
+      destroyMountedCards();
+      renderScaffold();
+      renderCollections();
     } else {
       renderCollections();
     }
   });
 
+  applyTheme(lab.value.theme);
+  renderScaffold();
   renderCollections();
 
   return {
@@ -259,12 +302,8 @@ export function mountApp(rootEl, sourceCollections = defaultCollections) {
       replayAllToken++;
       unsubscribe();
       destroyMountedCards();
-      collectionTabsEl.removeEventListener("click", onCollectionClick);
-      tagPillsEl.removeEventListener("click", onTagClick);
-      searchInputEl.removeEventListener("input", onSearchInput);
-      speedToggleEl.removeEventListener("click", onSpeedClick);
-      feelToggleEl.removeEventListener("click", onFeelClick);
-      replayAllBtn.removeEventListener("click", onReplayAll);
+      rootEl.removeEventListener("click", onRootClick);
+      rootEl.removeEventListener("input", onRootInput);
     },
   };
 }

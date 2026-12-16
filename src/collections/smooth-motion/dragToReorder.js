@@ -20,11 +20,15 @@ function sampleLift(t, feel) {
 
 export const dragToReorderDesign = {
   id: "drag-to-reorder",
-  kicker: "04 · Drag to Reorder",
-  titleHtml: "Lift, then make <span>room.</span>",
-  hint: "Drag any task up or down to reorder the list.",
+  kicker: { vi: "04 · Kéo sắp xếp", en: "04 · Drag to Reorder" },
+  titleHtml: { vi: "Nhấc lên, rồi <span>nhường chỗ.</span>", en: "Lift, then make <span>room.</span>" },
+  hint: { vi: "Kéo bất kỳ dòng nào lên hoặc xuống để đổi vị trí.", en: "Drag any task up or down to reorder the list." },
+  explain: {
+    vi: "Phóng nhẹ 105% và đổ bóng khi nhấc tách thẻ khỏi nền, còn các dòng khác trượt 200 ms nhường chỗ để người dùng thấy rõ điểm thả.",
+    en: "Lifting the active item to 105% with elevation separates it from the list while 200 ms sibling slides clearly telegraph the drop slot.",
+  },
   tags: ["Gesture", "Layout"],
-  specPill: "LIFT 105% · OTHERS SLIDE 200 ms",
+  specPill: { vi: "NHẤC 105% · DÒNG KHÁC TRƯỢT 200 ms", en: "LIFT 105% · OTHERS SLIDE 200 ms" },
   stageClass: "",
   graphLabel: "Lift vs Time curve",
   graphSvgInner: `

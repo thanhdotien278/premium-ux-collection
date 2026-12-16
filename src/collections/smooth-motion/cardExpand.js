@@ -8,11 +8,15 @@ import {
 
 export const cardExpandDesign = {
   id: "card-expand",
-  kicker: "05 · Card Expand",
-  titleHtml: "Fast, then <span>slow.</span>",
-  hint: "Click the Lisbon nights card to expand or collapse.",
+  kicker: { vi: "05 · Mở rộng thẻ", en: "05 · Card Expand" },
+  titleHtml: { vi: "Nhanh lúc đầu, <span>chậm khi dừng.</span>", en: "Fast, then <span>slow.</span>" },
+  hint: { vi: "Bấm vào thẻ Lisbon nights để mở rộng hoặc thu gọn.", en: "Click the Lisbon nights card to expand or collapse." },
+  explain: {
+    vi: "Đường cong Ease-out khởi đầu nhanh tạo cảm giác phản hồi tức thì rồi hãm nhẹ khi chạm đích, trái ngược sự cứng nhắc của Linear.",
+    en: "Ease-out accelerates immediately on tap so the UI feels instant, then decelerates gently into place instead of slamming to a linear stop.",
+  },
   tags: ["Layout", "Easing"],
-  specPill: "EASE-OUT · 350 ms",
+  specPill: { vi: "EASE-OUT · 350 ms", en: "EASE-OUT · 350 ms" },
   stageClass: "expand-stage",
   graphLabel: "Size vs Time 350ms",
   graphSvgInner: `

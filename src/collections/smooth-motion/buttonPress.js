@@ -22,11 +22,15 @@ function samplePressScale(t, feel) {
 
 export const buttonPressDesign = {
   id: "button-press",
-  kicker: "01 · Button Press",
-  titleHtml: "Sink, then <span>spring.</span>",
-  hint: "Press & hold the button (or tap Replay).",
+  kicker: { vi: "01 · Nhấn nút", en: "01 · Button Press" },
+  titleHtml: { vi: "Lún xuống, rồi <span>nảy lên.</span>", en: "Sink, then <span>spring.</span>" },
+  hint: { vi: "Nhấn giữ nút Continue (hoặc bấm Xem lại).", en: "Press & hold the button (or tap Replay)." },
+  explain: {
+    vi: "Nút lún nhẹ 95% khi chạm để xác nhận lực nhấn, rồi bật nảy bằng lò xo có độ vượt nhẹ (overshoot) thay vì giật cứng về 100%.",
+    en: "Sinking to 95% gives tactile weight on touch; a damped spring bounce on release makes the tap feel alive instead of mechanical.",
+  },
   tags: ["Micro-interaction", "Spring Physics"],
-  specPill: "SCALE 95% · SPRINGS BACK",
+  specPill: { vi: "CO 95% · NẢY LÒ XO", en: "SCALE 95% · SPRINGS BACK" },
   stageClass: "",
   graphLabel: "Scale vs Time curve",
   graphSvgInner: `
